@@ -1,0 +1,14 @@
+{
+  "/_not-found": "app/_not-found.js",
+  "/about/page": "app/about/page.js",
+  "/career-services/page": "app/career-services/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/page": "app/page.js",
+  "/programs/data-science/page": "app/programs/data-science/page.js",
+  "/programs/page": "app/programs/page.js",
+  "/programs/product-management/page": "app/programs/product-management/page.js",
+  "/programs/ux-design/page": "app/programs/ux-design/page.js",
+  "/testimonials/page": "app/testimonials/page.js",
+  "/virtual-model-office/page": "app/virtual-model-office/page.js",
+  "/blog/page": "app/blog/page.js"
+}
