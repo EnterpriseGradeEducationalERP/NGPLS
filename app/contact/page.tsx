@@ -100,8 +100,7 @@ const ContactPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            Get in
-            <span className="text-gradient">Touch</span>
+            Get in <span className="text-gradient"> Touch</span>
           </motion.h1>
           
           <motion.p

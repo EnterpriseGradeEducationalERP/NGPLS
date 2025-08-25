@@ -414,68 +414,410 @@ const ProgramsPage = () => {
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            className="text-center mb-16"
+            className="text-center mb-20"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <div className="inline-flex items-center space-x-2 bg-white/10 text-white px-4 py-2 rounded-full text-sm font-medium mb-6">
-              <div className="w-2 h-2 bg-brand-red rounded-full"></div>
+            <div className="inline-flex items-center space-x-3 bg-gradient-to-r from-brand-red/20 to-purple-500/20 text-white px-6 py-3 rounded-full text-sm font-medium mb-8 border border-white/10 backdrop-blur-sm">
+              <div className="w-2 h-2 bg-brand-red rounded-full animate-pulse"></div>
               <span>Your Learning Journey</span>
+              <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
             </div>
             
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-8">
-              Program Structure
+            <h2 className="text-5xl md:text-6xl font-bold text-white mb-8">
+              Program <span className="text-gradient">Structure</span>
             </h2>
-            <p className="text-xl text-white/80 max-w-3xl mx-auto">
-              Your 10-week journey to becoming a product management expert
+            <p className="text-xl md:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed">
+              Your comprehensive 10-week journey to becoming a product management expert
             </p>
           </motion.div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {programStructure.map((week, index) => (
-              <motion.div
-                key={week.week}
-                className="group bg-white rounded-3xl p-8 shadow-xl border border-brand-grayL/30 overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-500 relative"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-red to-red-600"></div>
-                
-                <div className="text-center mb-6">
-                  <div className="w-20 h-20 bg-gradient-to-br from-brand-red to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <span className="text-white font-bold text-2xl">{index + 1}</span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-brand-red">
-                    {week.week}
-                  </h3>
+          {/* Enhanced Modern Card-Based Structure */}
+          <div className="space-y-12">
+            {/* Phase 1: Foundation & Requirements (Weeks 1-2) */}
+            <motion.div
+              className="relative group"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              viewport={{ once: true }}
+            >
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -left-4 w-8 h-8 bg-blue-400/20 rounded-full blur-xl group-hover:bg-blue-400/40 transition-all duration-500"></div>
+              <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-purple-400/20 rounded-full blur-xl group-hover:bg-purple-400/40 transition-all duration-500"></div>
+              
+              <div className="bg-gradient-to-br from-blue-500/30 via-blue-600/20 to-purple-500/30 backdrop-blur-xl rounded-3xl p-10 border border-blue-400/40 relative overflow-hidden shadow-2xl shadow-blue-500/10 group-hover:shadow-blue-500/20 transition-all duration-500">
+                {/* Animated Background Pattern */}
+                <div className="absolute inset-0 opacity-20">
+                  <div className="absolute top-0 left-0 w-40 h-40 bg-blue-400 rounded-full blur-3xl animate-pulse"></div>
+                  <div className="absolute bottom-0 right-0 w-48 h-48 bg-purple-400 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
                 </div>
                 
-                <ul className="space-y-4">
-                  {week.topics.map((topic, idx) => (
-                    <li key={idx} className="text-brand-grayM text-base flex items-start space-x-3">
-                      <div className="w-3 h-3 bg-brand-red rounded-full mt-2 flex-shrink-0"></div>
-                      <span className="leading-relaxed">{topic}</span>
-                    </li>
-                  ))}
-                </ul>
-                
-                <div className="mt-6 pt-6 border-t border-brand-grayL/20">
-                  <div className="flex items-center justify-between">
-                    <span className="text-brand-red text-sm font-medium">Week {index + 1}</span>
-                    <div className="w-8 h-8 bg-brand-red/10 rounded-full flex items-center justify-center">
-                      <svg className="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                      </svg>
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="flex items-center space-x-6">
+                      <div className="w-20 h-20 bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-500/25 group-hover:scale-110 transition-transform duration-500 relative">
+                        <span className="text-white font-bold text-3xl">1-2</span>
+                        {/* Glow Effect */}
+                        <div className="absolute inset-0 bg-blue-400 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-500"></div>
+                      </div>
+                      <div>
+                        <h3 className="text-3xl font-bold text-white mb-3">Foundation & Requirements</h3>
+                        <p className="text-blue-200 text-lg">Building the Core Knowledge Foundation</p>
+                        <div className="flex items-center space-x-2 mt-2">
+                          <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                          <span className="text-blue-300 text-sm">Essential Skills & Knowledge</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-4xl font-bold text-white mb-2">20%</div>
+                      <div className="text-blue-200 text-sm font-medium">Complete</div>
+                      {/* Progress Ring */}
+                      <div className="w-16 h-16 relative mt-3">
+                        <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 64 64">
+                          <circle cx="32" cy="32" r="28" stroke="rgba(255,255,255,0.2)" strokeWidth="4" fill="none"/>
+                          <circle cx="32" cy="32" r="28" stroke="white" strokeWidth="4" fill="none" strokeDasharray="176" strokeDashoffset="141" className="transition-all duration-1000 ease-out"/>
+                        </svg>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="w-8 h-8 bg-blue-500 rounded-full"></div>
+                        </div>
+                      </div>
                     </div>
                   </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Week 1 */}
+                    <motion.div 
+                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-blue-400/50 transition-all duration-300 group/week"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex items-center space-x-4 mb-6">
+                        <div className="w-4 h-4 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full animate-pulse group-hover/week:scale-125 transition-transform duration-300"></div>
+                        <h4 className="text-xl font-bold text-white">Week 1: Foundation</h4>
+                      </div>
+                      <ul className="space-y-3">
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-blue-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Product Roles and Responsibilities</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-blue-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Product Development Life Cycle</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-blue-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Business Process Design</span>
+                        </li>
+                      </ul>
+                    </motion.div>
+                    
+                    {/* Week 2 */}
+                    <motion.div 
+                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-purple-400/50 transition-all duration-300 group/week"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex items-center space-x-4 mb-6">
+                        <div className="w-4 h-4 bg-gradient-to-r from-purple-400 to-purple-500 rounded-full animate-pulse group-hover/week:scale-125 transition-transform duration-300"></div>
+                        <h4 className="text-xl font-bold text-white">Week 2: Requirements</h4>
+                      </div>
+                      <ul className="space-y-3">
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-purple-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Business Requirements Analysis</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-purple-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Requirements Documentation</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-purple-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Business Domain Skills</span>
+                        </li>
+                      </ul>
+                    </motion.div>
+                  </div>
                 </div>
-              </motion.div>
-            ))}
+              </div>
+            </motion.div>
+
+            {/* Phase 2: Agile & Data (Weeks 3-4) */}
+            <motion.div
+              className="relative group"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -left-4 w-8 h-8 bg-red-400/20 rounded-full blur-xl group-hover:bg-red-400/40 transition-all duration-500"></div>
+              <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-purple-400/20 rounded-full blur-xl group-hover:bg-purple-400/40 transition-all duration-500"></div>
+              
+              <div className="bg-gradient-to-br from-red-500/30 via-red-600/20 to-purple-500/30 backdrop-blur-xl rounded-3xl p-10 border border-red-400/40 relative overflow-hidden shadow-2xl shadow-red-500/10 group-hover:shadow-red-500/20 transition-all duration-500">
+                {/* Animated Background Pattern */}
+                <div className="absolute inset-0 opacity-20">
+                  <div className="absolute top-0 left-0 w-40 h-40 bg-red-400 rounded-full blur-3xl animate-pulse"></div>
+                  <div className="absolute bottom-0 right-0 w-48 h-48 bg-purple-400 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+                </div>
+                
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="flex items-center space-x-6">
+                      <div className="w-20 h-20 bg-gradient-to-br from-red-500 via-red-600 to-red-700 rounded-3xl flex items-center justify-center shadow-2xl shadow-red-500/25 group-hover:scale-110 transition-transform duration-500 relative">
+                        <span className="text-white font-bold text-3xl">3-4</span>
+                        {/* Glow Effect */}
+                        <div className="absolute inset-0 bg-red-400 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-500"></div>
+                      </div>
+                      <div>
+                        <h3 className="text-3xl font-bold text-white mb-3">Agile & Data</h3>
+                        <p className="text-red-200 text-lg">Modern Development Practices & Analytics</p>
+                        <div className="flex items-center space-x-2 mt-2">
+                          <div className="w-2 h-2 bg-red-400 rounded-full"></div>
+                          <span className="text-red-300 text-sm">Advanced Skills & Tools</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-4xl font-bold text-white mb-2">40%</div>
+                      <div className="text-red-200 text-sm font-medium">Complete</div>
+                      {/* Progress Ring */}
+                      <div className="w-16 h-16 relative mt-3">
+                        <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 64 64">
+                          <circle cx="32" cy="32" r="28" stroke="rgba(255,255,255,0.2)" strokeWidth="4" fill="none"/>
+                          <circle cx="32" cy="32" r="28" stroke="white" strokeWidth="4" fill="none" strokeDasharray="176" strokeDashoffset="106" className="transition-all duration-1000 ease-out"/>
+                        </svg>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="w-8 h-8 bg-red-500 rounded-full"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Week 3 */}
+                    <motion.div 
+                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-red-400/50 transition-all duration-300 group/week"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex items-center space-x-4 mb-6">
+                        <div className="w-4 h-4 bg-gradient-to-r from-red-400 to-red-500 rounded-full animate-pulse group-hover/week:scale-125 transition-transform duration-300"></div>
+                        <h4 className="text-xl font-bold text-white">Week 3: Agile</h4>
+                      </div>
+                      <ul className="space-y-3">
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-red-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>SAFe Agile Methodology</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-red-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Jira & Confluence Tools</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-red-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>UX Design & Prototypes</span>
+                        </li>
+                      </ul>
+                    </motion.div>
+                    
+                    {/* Week 4 */}
+                    <motion.div 
+                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-purple-400/50 transition-all duration-300 group/week"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex items-center space-x-4 mb-6">
+                        <div className="w-4 h-4 bg-gradient-to-r from-purple-400 to-purple-500 rounded-full animate-pulse group-hover/week:scale-125 transition-transform duration-300"></div>
+                        <h4 className="text-xl font-bold text-white">Week 4: Data</h4>
+                      </div>
+                      <ul className="space-y-3">
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-purple-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Quality Assurance Process</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-purple-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Vendor Communication</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-purple-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Project Planning</span>
+                        </li>
+                      </ul>
+                    </motion.div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Phase 3: Final Project (Weeks 6-10) */}
+            <motion.div
+              className="relative group"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -left-4 w-8 h-8 bg-orange-400/20 rounded-full blur-xl group-hover:bg-orange-400/40 transition-all duration-500"></div>
+              <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-yellow-400/20 rounded-full blur-xl group-hover:bg-yellow-400/40 transition-all duration-500"></div>
+              
+              <div className="bg-gradient-to-br from-orange-500/30 via-orange-600/20 to-yellow-500/30 backdrop-blur-xl rounded-3xl p-10 border border-orange-400/40 relative overflow-hidden shadow-2xl shadow-orange-500/10 group-hover:shadow-orange-500/20 transition-all duration-500">
+                {/* Animated Background Pattern */}
+                <div className="absolute inset-0 opacity-20">
+                  <div className="absolute top-0 left-0 w-40 h-40 bg-orange-400 rounded-full blur-3xl animate-pulse"></div>
+                  <div className="absolute bottom-0 right-0 w-48 h-48 bg-yellow-400 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+                </div>
+                
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="flex items-center space-x-6">
+                      <div className="w-20 h-20 bg-gradient-to-br from-orange-500 via-orange-600 to-yellow-500 rounded-3xl flex items-center justify-center shadow-2xl shadow-orange-500/25 group-hover:scale-110 transition-transform duration-500 relative">
+                        <span className="text-white font-bold text-xl">6-10</span>
+                        {/* Glow Effect */}
+                        <div className="absolute inset-0 bg-orange-400 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-500"></div>
+                      </div>
+                      <div>
+                        <h3 className="text-3xl font-bold text-white mb-3">Final Project</h3>
+                        <p className="text-orange-200 text-lg">Real-World Application & Career Preparation</p>
+                        <div className="flex items-center space-x-2 mt-2">
+                          <div className="w-2 h-2 bg-orange-400 rounded-full"></div>
+                          <span className="text-orange-300 text-sm">Professional Excellence</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-4xl font-bold text-white mb-2">100%</div>
+                      <div className="text-orange-200 text-sm font-medium">Complete</div>
+                      {/* Progress Ring */}
+                      <div className="w-16 h-16 relative mt-3">
+                        <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 64 64">
+                          <circle cx="32" cy="32" r="28" stroke="rgba(255,255,255,0.2)" strokeWidth="4" fill="none"/>
+                          <circle cx="32" cy="32" r="28" stroke="white" strokeWidth="4" fill="none" strokeDasharray="176" strokeDashoffset="0" className="transition-all duration-1000 ease-out"/>
+                        </svg>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="w-8 h-8 bg-orange-500 rounded-full"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <motion.div 
+                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-orange-400/50 transition-all duration-300 group/week"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex items-center space-x-4 mb-6">
+                        <div className="w-4 h-4 bg-gradient-to-r from-orange-400 to-orange-500 rounded-full animate-pulse group-hover/week:scale-125 transition-transform duration-300"></div>
+                        <h4 className="text-xl font-bold text-white">Project Work</h4>
+                      </div>
+                      <ul className="space-y-3">
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-orange-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Web Development</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-orange-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Digital Solutions</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-orange-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>AI Integration</span>
+                        </li>
+                      </ul>
+                    </motion.div>
+                    
+                    <motion.div 
+                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-yellow-400/50 transition-all duration-300 group/week"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex items-center space-x-4 mb-6">
+                        <div className="w-4 h-4 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full animate-pulse group-hover/week:scale-125 transition-transform duration-300"></div>
+                        <h4 className="text-xl font-bold text-white">Presentation</h4>
+                      </div>
+                      <ul className="space-y-3">
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-yellow-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Product Demos</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-yellow-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Project Submission</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-yellow-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Review & Feedback</span>
+                        </li>
+                      </ul>
+                    </motion.div>
+                    
+                    <motion.div 
+                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-green-400/50 transition-all duration-300 group/week"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex items-center space-x-4 mb-6">
+                        <div className="w-4 h-4 bg-gradient-to-r from-green-400 to-green-500 rounded-full animate-pulse group-hover/week:scale-125 transition-transform duration-300"></div>
+                        <h4 className="text-xl font-bold text-white">Career Prep</h4>
+                      </div>
+                      <ul className="space-y-3">
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-green-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Resume Building</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-green-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Interview Prep</span>
+                        </li>
+                        <li className="flex items-center space-x-3 text-white/90 text-base group-hover/week:text-white transition-colors duration-300">
+                          <div className="w-2 h-2 bg-green-400 rounded-full group-hover/week:scale-150 transition-transform duration-300"></div>
+                          <span>Portfolio Creation</span>
+                        </li>
+                      </ul>
+                    </motion.div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
+          
+          {/* Enhanced Progress Overview */}
+          <motion.div
+            className="mt-20 text-center"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            viewport={{ once: true }}
+          >
+            <div className="inline-flex items-center space-x-8 bg-gradient-to-r from-brand-red via-purple-500 to-orange-500 rounded-3xl p-10 shadow-2xl shadow-brand-red/25 border border-white/20 relative overflow-hidden">
+              {/* Background Pattern */}
+              <div className="absolute inset-0 opacity-10">
+                <div className="absolute top-0 left-0 w-32 h-32 bg-white rounded-full blur-2xl"></div>
+                <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full blur-2xl"></div>
+              </div>
+              
+              <div className="relative z-10">
+                <div className="w-24 h-24 bg-white rounded-3xl flex items-center justify-center shadow-2xl mb-6 group-hover:scale-110 transition-transform duration-500">
+                  <Award className="w-12 h-12 text-brand-red" />
+                </div>
+                <h3 className="text-4xl font-bold text-white mb-3">Program Completion</h3>
+                <p className="text-white/90 text-xl mb-6">Certificate & Career Ready</p>
+                <div className="grid grid-cols-3 gap-6">
+                  <div className="text-center">
+                    <div className="w-3 h-3 bg-white rounded-full animate-pulse mx-auto mb-2"></div>
+                    <span className="text-white/90 text-sm font-medium">10 Weeks</span>
+                  </div>
+                  <div className="text-center">
+                    <div className="w-3 h-3 bg-white rounded-full animate-pulse mx-auto mb-2"></div>
+                    <span className="text-white/90 text-sm font-medium">4 Phases</span>
+                  </div>
+                  <div className="text-center">
+                    <div className="w-3 h-3 bg-white rounded-full animate-pulse mx-auto mb-2"></div>
+                    <span className="text-white/90 text-sm font-medium">100% Success</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

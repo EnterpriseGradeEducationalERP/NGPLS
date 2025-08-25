@@ -5,46 +5,13 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Users, Target, Award, Clock, MapPin, Mail, Phone } from 'lucide-react'
+import { Target, Users, Award, Clock } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const AboutPage = () => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
-
-  const timeline = [
-    { year: '2020', title: 'Founded', description: 'NextGen Product Labs was established with a vision to bridge the gap between traditional education and industry needs.' },
-    { year: '2021', title: 'First Cohort', description: 'Launched our inaugural Product Management program with 25 students and 5 industry partners.' },
-    { year: '2022', title: 'Expansion', description: 'Added UX Design and Data Science programs, reaching 150+ students across all programs.' },
-    { year: '2023', title: 'Virtual Office', description: 'Launched our innovative Virtual Model Office platform for remote collaboration.' },
-    { year: '2024', title: '500+ Graduates', description: 'Celebrated our 500th graduate and achieved 95% placement rate across all programs.' },
-    { year: '2025', title: 'Global Reach', description: 'Expanding to serve students worldwide with our proven methodology.' }
-  ]
-
-  const team = [
-    {
-      name: 'Dr. Sarah Chen',
-      role: 'Founder & CEO',
-      bio: 'Former VP of Product at Google, PhD in Computer Science from Stanford.',
-      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
-      expertise: ['Product Strategy', 'User Research', 'Team Leadership']
-    },
-    {
-      name: 'Marcus Rodriguez',
-      role: 'Head of UX Design',
-      bio: '15+ years in UX design, previously led design teams at Netflix and Airbnb.',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
-      expertise: ['UX Design', 'Design Systems', 'User Testing']
-    },
-    {
-      name: 'Emily Watson',
-      role: 'Head of Data Science',
-      bio: 'Former Senior Data Scientist at Microsoft, specialized in machine learning and analytics.',
-      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
-      expertise: ['Machine Learning', 'Data Analytics', 'Statistical Modeling']
-    }
-  ]
 
   const values = [
     { icon: Target, title: 'Excellence', description: 'We maintain the highest standards in everything we do.' },
@@ -159,9 +126,9 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Timeline */}
+      {/* Why Choose NextGen Product Labs */}
       <section className="py-24 bg-brand-black">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 20 }}
@@ -170,47 +137,66 @@ const AboutPage = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Our Journey
+              Why Choose <span className="text-gradient">NextGen Product Labs</span> for Your IT Career?
             </h2>
-            <p className="text-xl text-white/80 max-w-3xl mx-auto">
-              From a small startup to a leading educational platform, here&apos;s how we&apos;ve grown 
-              and evolved over the years.
-            </p>
           </motion.div>
           
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-brand-red/30" />
-            
-            <div className="space-y-12">
-              {timeline.map((item, index) => (
-                <motion.div
-                  key={item.year}
-                  className={`flex items-center ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                >
-                  <div className={`w-1/2 ${index % 2 === 0 ? 'pr-12 text-right' : 'pl-12 text-left'}`}>
-                    <div className="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10">
-                      <div className="text-2xl font-bold text-brand-red mb-2">{item.year}</div>
-                      <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                      <p className="text-white/70">{item.description}</p>
-                    </div>
-                  </div>
-                  
-                  <div className="w-8 h-8 bg-brand-red rounded-full border-4 border-brand-black relative z-10" />
-                  
-                  <div className="w-1/2" />
-                </motion.div>
-              ))}
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <motion.div
+              className="bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10 text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+            >
+              <div className="w-16 h-16 bg-brand-red rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Target className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-4">Pioneering Organization</h3>
+              <p className="text-white/70 leading-relaxed">
+                Dedicated to transforming the landscape of IT product development and management education, 
+                empowering aspiring tech professionals through innovative learning approaches.
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10 text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <div className="w-16 h-16 bg-brand-red rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Users className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-4">Industry Experts</h3>
+              <p className="text-white/70 leading-relaxed">
+                Our team comprises industry experts with extensive experience in IT product management, 
+                passionate about sharing insights and skills with the next generation of professionals.
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10 text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
+              <div className="w-16 h-16 bg-brand-red rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Award className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-4">Innovation Culture</h3>
+              <p className="text-white/70 leading-relaxed">
+                We foster a culture of innovation, empowering participants to think creatively and 
+                approach problems with fresh perspectives in an inclusive learning environment.
+              </p>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Team */}
+      {/* Our Program */}
       <section className="py-24 bg-brand-off">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -221,51 +207,98 @@ const AboutPage = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-5xl font-bold text-brand-black mb-6">
-              Meet Our Leadership Team
+              Our <span className="text-gradient">Program</span>
             </h2>
             <p className="text-xl text-brand-grayM max-w-3xl mx-auto">
-              Industry veterans and education experts who are passionate about transforming 
-              how people learn and grow in their careers.
+              A comprehensive 10-week immersive experience that combines theoretical learning with practical application
             </p>
           </motion.div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {team.map((member, index) => (
-              <motion.div
-                key={member.name}
-                className="bg-white rounded-2xl p-8 shadow-xl border border-brand-grayL/50 hover:shadow-2xl transition-all duration-300"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="w-24 h-24 rounded-full object-cover mx-auto mb-6"
-                />
-                
-                <h3 className="text-2xl font-bold text-brand-black text-center mb-2">
-                  {member.name}
-                </h3>
-                
-                <p className="text-brand-red font-semibold text-center mb-4">
-                  {member.role}
-                </p>
-                
-                <p className="text-brand-grayM text-center mb-6 leading-relaxed">
-                  {member.bio}
-                </p>
-                
-                <div className="space-y-2">
-                  {member.expertise.map((skill) => (
-                    <div key={skill} className="text-sm text-brand-grayM text-center">
-                      • {skill}
-                    </div>
-                  ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <h3 className="text-2xl font-bold text-brand-black mb-6">
+                Product Development and Management Program
+              </h3>
+              <p className="text-lg text-brand-grayM leading-relaxed mb-6">
+                Our flagship program offers live interactive training sessions, project-based learning, 
+                and mentorship from industry experts. This hands-on approach enables participants to gain 
+                valuable insights into the complexities of product management and development.
+              </p>
+              
+              <div className="space-y-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-brand-red rounded-full"></div>
+                  <span className="text-brand-grayM">Agile methodologies</span>
                 </div>
-              </motion.div>
-            ))}
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-brand-red rounded-full"></div>
+                  <span className="text-brand-grayM">Product lifecycle management</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-brand-red rounded-full"></div>
+                  <span className="text-brand-grayM">Business analysis</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-brand-red rounded-full"></div>
+                  <span className="text-brand-grayM">UX design</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-brand-red rounded-full"></div>
+                  <span className="text-brand-grayM">Data analysis</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-brand-red rounded-full"></div>
+                  <span className="text-brand-grayM">Quality assurance processes</span>
+                </div>
+              </div>
+            </motion.div>
+            
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <div className="bg-white rounded-2xl p-8 shadow-xl border border-brand-grayL/50">
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-brand-red rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Clock className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="text-xl font-semibold text-brand-black mb-2">10-Week Immersive</h4>
+                      <p className="text-brand-grayM">Comprehensive program designed for working professionals with flexible scheduling options.</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-brand-red rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Users className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="text-xl font-semibold text-brand-black mb-2">Live Interactive Sessions</h4>
+                      <p className="text-brand-grayM">Real-time learning with industry experts and peer collaboration opportunities.</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-brand-red rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Target className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="text-xl font-semibold text-brand-black mb-2">Project-Based Learning</h4>
+                      <p className="text-brand-grayM">Work on real projects that challenge you to apply knowledge in practical settings.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>

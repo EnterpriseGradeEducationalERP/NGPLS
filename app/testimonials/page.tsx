@@ -1,12 +1,14 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Star, Quote, Filter, Users, Award, TrendingUp } from 'lucide-react'
+import { Star, Quote, Filter, Users, Award, TrendingUp, Pause, Play } from 'lucide-react'
 
 const TestimonialsPage = () => {
   const [activeFilter, setActiveFilter] = useState('all')
-  const [selectedTestimonial, setSelectedTestimonial] = useState<any>(null)
+  const [isPaused, setIsPaused] = useState(false)
+  const scrollContainer1Ref = useRef<HTMLDivElement>(null)
+  const scrollContainer2Ref = useRef<HTMLDivElement>(null)
 
   const testimonials = [
     {
@@ -18,10 +20,7 @@ const TestimonialsPage = () => {
       rating: 5,
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80",
-      cohort: "Spring 2023",
-      program: "Product Management",
-      salaryIncrease: "45%",
-      placementTime: "3 months"
+      category: "product-management"
     },
     {
       id: 2,
@@ -32,10 +31,7 @@ const TestimonialsPage = () => {
       rating: 5,
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80",
-      cohort: "Fall 2023",
-      program: "UX Design",
-      salaryIncrease: "52%",
-      placementTime: "2 months"
+      category: "ux-design"
     },
     {
       id: 3,
@@ -46,10 +42,7 @@ const TestimonialsPage = () => {
       rating: 5,
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80",
-      cohort: "Summer 2023",
-      program: "Data Science",
-      salaryIncrease: "38%",
-      placementTime: "4 months"
+      category: "data-science"
     },
     {
       id: 4,
@@ -60,10 +53,7 @@ const TestimonialsPage = () => {
       rating: 5,
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80",
-      cohort: "Winter 2022",
-      program: "Product Management",
-      salaryIncrease: "41%",
-      placementTime: "5 months"
+      category: "product-management"
     },
     {
       id: 5,
@@ -74,10 +64,7 @@ const TestimonialsPage = () => {
       rating: 5,
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80",
-      cohort: "Spring 2023",
-      program: "UX Design",
-      salaryIncrease: "48%",
-      placementTime: "3 months"
+      category: "ux-design"
     },
     {
       id: 6,
@@ -88,22 +75,41 @@ const TestimonialsPage = () => {
       rating: 5,
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80",
-      cohort: "Fall 2023",
-      program: "Data Science",
-      salaryIncrease: "55%",
-      placementTime: "2 months"
+      category: "data-science"
+    },
+    {
+      id: 7,
+      name: "Rachel Green",
+      role: "Senior UX Designer",
+      company: "Meta",
+      quote: "The program's focus on user-centered design principles completely changed how I approach product development. I'm now leading design teams and mentoring junior designers.",
+      rating: 5,
+      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80",
+      category: "ux-design"
+    },
+    {
+      id: 8,
+      name: "Michael Brown",
+      role: "Product Strategy Lead",
+      company: "Salesforce",
+      quote: "The strategic thinking and business acumen I developed through this program have been instrumental in my career growth. I'm now driving product strategy for enterprise solutions.",
+      rating: 5,
+      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80",
+      category: "product-management"
     }
   ]
 
   const filters = [
     { id: 'all', label: 'All Programs', count: testimonials.length },
-    { id: 'product-management', label: 'Product Management', count: testimonials.filter(t => t.program === 'Product Management').length },
-    { id: 'ux-design', label: 'UX Design', count: testimonials.filter(t => t.program === 'UX Design').length },
-    { id: 'data-science', label: 'Data Science', count: testimonials.filter(t => t.program === 'Data Science').length }
+    { id: 'product-management', label: 'Product Management', count: testimonials.filter(t => t.category === 'product-management').length },
+    { id: 'ux-design', label: 'UX Design', count: testimonials.filter(t => t.category === 'ux-design').length },
+    { id: 'data-science', label: 'Data Science', count: testimonials.filter(t => t.category === 'data-science').length }
   ]
 
   const filteredTestimonials = testimonials.filter(testimonial => 
-    activeFilter === 'all' || testimonial.program.toLowerCase().replace(' ', '-') === activeFilter
+    activeFilter === 'all' || testimonial.category === activeFilter
   )
 
   const stats = [
@@ -112,6 +118,48 @@ const TestimonialsPage = () => {
     { label: 'Avg. Salary Increase', value: '45%', icon: TrendingUp },
     { label: 'Avg. Time to Placement', value: '3.5 months', icon: TrendingUp }
   ]
+
+  // Enhanced scroll control with hover pause
+  const handleMouseEnter = () => setIsPaused(true)
+  const handleMouseLeave = () => setIsPaused(false)
+
+  // Auto-scroll animation with pause functionality
+  useEffect(() => {
+    const container1 = scrollContainer1Ref.current
+    const container2 = scrollContainer2Ref.current
+    
+    if (!container1 || !container2) return
+
+    let animationId: number
+    let scrollPosition1 = 0
+    let scrollPosition2 = 0
+
+    const animate = () => {
+      if (!isPaused) {
+        // Row 1: Scroll to the right
+        scrollPosition1 += 1
+        if (scrollPosition1 >= container1.scrollWidth / 2) {
+          scrollPosition1 = 0
+        }
+        container1.scrollLeft = scrollPosition1
+
+        // Row 2: Scroll to the left
+        scrollPosition2 -= 1
+        if (scrollPosition2 <= -container2.scrollWidth / 2) {
+          scrollPosition2 = 0
+        }
+        container2.scrollLeft = -scrollPosition2
+      }
+
+      animationId = requestAnimationFrame(animate)
+    }
+
+    animationId = requestAnimationFrame(animate)
+
+    return () => {
+      if (animationId) cancelAnimationFrame(animationId)
+    }
+  }, [isPaused])
 
   return (
     <div className="min-h-screen bg-brand-black">
@@ -197,178 +245,185 @@ const TestimonialsPage = () => {
         </div>
       </section>
 
-      {/* Testimonials Grid */}
+      {/* Enhanced Auto-Scrolling Testimonials */}
       <section className="py-24 bg-brand-off">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredTestimonials.map((testimonial, index) => (
-              <motion.div
-                key={testimonial.id}
-                className="group bg-white rounded-3xl shadow-lg border border-brand-grayL/30 overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-500 cursor-pointer"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                onClick={() => setSelectedTestimonial(testimonial)}
+          {activeFilter === 'all' ? (
+            <div className="space-y-12">
+              {/* Scroll Control Indicator */}
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center space-x-3 bg-white/10 backdrop-blur-sm rounded-full px-6 py-3">
+                  <div className={`w-3 h-3 rounded-full ${isPaused ? 'bg-yellow-400' : 'bg-green-400'}`} />
+                  <span className="text-white/80 text-sm font-medium">
+                    {isPaused ? 'Scrolling Paused' : 'Auto-scrolling'}
+                  </span>
+                  <button
+                    onClick={() => setIsPaused(!isPaused)}
+                    className="ml-2 p-1 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                  >
+                    {isPaused ? (
+                      <Play className="w-4 h-4 text-white" />
+                    ) : (
+                      <Pause className="w-4 h-4 text-white" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Row 1 - Enhanced scrolling testimonials */}
+              <div 
+                className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-white/5 to-white/10 p-1"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
               >
-                {/* Header with gradient background */}
-                <div className="relative bg-gradient-to-br from-brand-red to-red-600 p-8 text-white">
-                  <div className="absolute top-4 right-4">
-                    <Quote className="w-8 h-8 text-white/30" />
-                  </div>
-                  
-                  <div className="flex items-center space-x-4">
-                    <div className="relative">
-                      <img
-                        src={testimonial.image}
-                        alt={testimonial.name}
-                        className="w-20 h-20 rounded-full object-cover border-4 border-white/20"
-                      />
-                      <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white"></div>
+                <div 
+                  ref={scrollContainer1Ref}
+                  className="flex space-x-6 py-6 px-6 overflow-x-hidden scrollbar-hide"
+                  style={{ scrollBehavior: 'smooth' }}
+                >
+                                     {/* Duplicate testimonials for seamless loop */}
+                   {[...testimonials, ...testimonials, ...testimonials].map((testimonial, index) => (
+                     <div key={`row1-${index}`} className="w-96 flex-shrink-0">
+                       <div className="testimonial-card bg-white rounded-2xl p-6 shadow-xl border border-brand-grayL/20 hover:shadow-2xl hover:border-brand-red/30 transition-all duration-500 h-full transform hover:scale-105 hover:-translate-y-2">
+                        <div className="flex items-start space-x-4">
+                          <div className="relative">
+                            <img 
+                              src={testimonial.image} 
+                              alt={testimonial.name} 
+                              className="w-16 h-16 rounded-full object-cover flex-shrink-0 border-2 border-brand-red/20"
+                            />
+                            <div className="absolute -top-1 -right-1 w-6 h-6 bg-brand-red rounded-full flex items-center justify-center">
+                              <Quote className="w-3 h-3 text-white" />
+                            </div>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center space-x-1 mb-3">
+                              {[...Array(testimonial.rating)].map((_, i) => (
+                                <Star key={i} className="w-4 h-4 text-brand-red fill-current" />
+                              ))}
+                            </div>
+                            <blockquote className="text-brand-black mb-4 leading-relaxed text-sm font-medium">
+                              &ldquo;{testimonial.quote}&rdquo;
+                            </blockquote>
+                            <div className="border-t border-brand-grayL/30 pt-3">
+                              <h4 className="font-bold text-brand-black text-base">{testimonial.name}</h4>
+                              <p className="text-brand-red font-semibold text-sm">{testimonial.role}</p>
+                              <p className="text-brand-grayM text-xs">{testimonial.company}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    
-                    <div className="flex-1">
-                      <h3 className="font-bold text-white text-xl mb-1">
-                        {testimonial.name}
-                      </h3>
-                      <p className="text-white/90 font-medium">
-                        {testimonial.role}
-                      </p>
-                      <p className="text-white/80 text-sm">
-                        {testimonial.company}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  {/* Rating */}
-                  <div className="flex items-center space-x-1 mt-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-yellow-300 fill-current" />
-                    ))}
-                    <span className="text-white/80 text-sm ml-2">5.0</span>
-                  </div>
+                  ))}
                 </div>
                 
-                {/* Content */}
-                <div className="p-8">
-                  <blockquote className="text-brand-black text-lg leading-relaxed mb-6 italic font-medium">
-                    &ldquo;{testimonial.quote}&rdquo;
-                  </blockquote>
-                  
-                  {/* Program Info Cards */}
-                  <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="bg-brand-grayL/20 rounded-xl p-4 text-center">
-                      <div className="text-2xl font-bold text-brand-red mb-1">{testimonial.salaryIncrease}</div>
-                      <div className="text-sm text-brand-grayM">Salary Increase</div>
-                    </div>
-                    <div className="bg-brand-grayL/20 rounded-xl p-4 text-center">
-                      <div className="text-2xl font-bold text-brand-red mb-1">{testimonial.placementTime}</div>
-                      <div className="text-sm text-brand-grayM">Time to Job</div>
-                    </div>
-                  </div>
-                  
-                  {/* Program Details */}
-                  <div className="space-y-3 text-sm text-brand-grayM mb-6">
-                    <div className="flex justify-between items-center py-2 border-b border-brand-grayL/20">
-                      <span>Program:</span>
-                      <span className="font-semibold text-brand-black">{testimonial.program}</span>
-                    </div>
-                    <div className="flex justify-between items-center py-2 border-b border-brand-grayL/20">
-                      <span>Cohort:</span>
-                      <span className="font-semibold text-brand-black">{testimonial.cohort}</span>
-                    </div>
-                  </div>
-                  
-                  {/* Success Badge */}
-                  <div className="flex items-center justify-center">
-                    <div className="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold flex items-center space-x-2">
-                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <span>Success Story</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+                {/* Gradient fade edges */}
+                <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-brand-off to-transparent pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-brand-off to-transparent pointer-events-none" />
+              </div>
 
-      {/* Testimonial Detail Modal */}
-      {selectedTestimonial && (
-        <motion.div
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={() => setSelectedTestimonial(null)}
-        >
-          <motion.div
-            className="relative max-w-2xl w-full"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.8, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setSelectedTestimonial(null)}
-              className="absolute -top-12 right-0 text-white text-2xl hover:text-brand-red transition-colors"
-            >
-              ✕
-            </button>
-            
-            <div className="bg-white rounded-3xl p-8 shadow-2xl">
-              <div className="text-center mb-8">
-                <img
-                  src={selectedTestimonial.image}
-                  alt={selectedTestimonial.name}
-                  className="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-4 border-brand-red/20"
-                />
-                <h3 className="text-3xl font-bold text-brand-black mb-2">
-                  {selectedTestimonial.name}
-                </h3>
-                <p className="text-brand-red font-semibold text-lg mb-1">
-                  {selectedTestimonial.role}
-                </p>
-                <p className="text-brand-grayM text-lg">
-                  {selectedTestimonial.company}
-                </p>
-              </div>
-              
-              <div className="text-center mb-8">
-                <Quote className="w-12 h-12 text-brand-red/30 mx-auto mb-4" />
-                <blockquote className="text-brand-black text-xl leading-relaxed italic font-medium">
-                  &ldquo;{selectedTestimonial.quote}&rdquo;
-                </blockquote>
-              </div>
-              
-              <div className="grid grid-cols-2 gap-6 mb-8">
-                <div className="bg-brand-grayL/20 rounded-2xl p-6 text-center">
-                  <div className="text-3xl font-bold text-brand-red mb-2">{selectedTestimonial.salaryIncrease}</div>
-                  <div className="text-brand-grayM font-medium">Salary Increase</div>
+              {/* Row 2 - Enhanced scrolling testimonials (opposite direction) */}
+              <div 
+                className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-white/5 to-white/10 p-1"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
+                <div 
+                  ref={scrollContainer2Ref}
+                  className="flex space-x-6 py-6 px-6 overflow-x-hidden scrollbar-hide"
+                  style={{ scrollBehavior: 'smooth' }}
+                >
+                                     {/* Duplicate testimonials for seamless loop */}
+                   {[...testimonials.slice(2), ...testimonials, ...testimonials.slice(0, 2), ...testimonials].map((testimonial, index) => (
+                     <div key={`row2-${index}`} className="w-96 flex-shrink-0">
+                       <div className="testimonial-card bg-white rounded-2xl p-6 shadow-xl border border-brand-grayL/20 hover:shadow-2xl hover:border-brand-red/30 transition-all duration-500 h-full transform hover:scale-105 hover:-translate-y-2">
+                        <div className="flex items-start space-x-4">
+                          <div className="relative">
+                            <img 
+                              src={testimonial.image} 
+                              alt={testimonial.name} 
+                              className="w-16 h-16 rounded-full object-cover flex-shrink-0 border-2 border-brand-red/20"
+                            />
+                            <div className="absolute -top-1 -right-1 w-6 h-6 bg-brand-red rounded-full flex items-center justify-center">
+                              <Quote className="w-3 h-3 text-white" />
+                            </div>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center space-x-1 mb-3">
+                              {[...Array(testimonial.rating)].map((_, i) => (
+                                <Star key={i} className="w-4 h-4 text-brand-red fill-current" />
+                              ))}
+                            </div>
+                            <blockquote className="text-brand-black mb-4 leading-relaxed text-sm font-medium">
+                              &ldquo;{testimonial.quote}&rdquo;
+                            </blockquote>
+                            <div className="border-t border-brand-grayL/30 pt-3">
+                              <h4 className="font-bold text-brand-black text-base">{testimonial.name}</h4>
+                              <p className="text-brand-red font-semibold text-sm">{testimonial.role}</p>
+                              <p className="text-brand-grayM text-xs">{testimonial.company}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="bg-brand-grayL/20 rounded-2xl p-6 text-center">
-                  <div className="text-3xl font-bold text-brand-red mb-2">{selectedTestimonial.placementTime}</div>
-                  <div className="text-brand-grayM font-medium">Time to Job</div>
-                </div>
-              </div>
-              
-              <div className="bg-gradient-to-r from-brand-red/10 to-red-20 rounded-2xl p-6">
-                <h4 className="font-bold text-brand-black mb-4 text-center">Program Details</h4>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center py-2 border-b border-brand-red/20">
-                    <span className="text-brand-grayM">Program:</span>
-                    <span className="font-semibold text-brand-black">{selectedTestimonial.program}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-brand-red/20">
-                    <span className="text-brand-grayM">Cohort:</span>
-                    <span className="font-semibold text-brand-black">{selectedTestimonial.cohort}</span>
-                  </div>
-                </div>
+                
+                {/* Gradient fade edges */}
+                <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-brand-off to-transparent pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-brand-off to-transparent pointer-events-none" />
               </div>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
+          ) : (
+            // Static grid for other categories - Enhanced design
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {filteredTestimonials.map((testimonial, index) => (
+                <motion.div
+                  key={testimonial.id}
+                  className="testimonial-card bg-white rounded-2xl shadow-xl border border-brand-grayL/30 overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-translate-y-2"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                >
+                  <div className="p-6">
+                    <div className="flex items-start space-x-4">
+                      <div className="relative">
+                        <img
+                          src={testimonial.image}
+                          alt={testimonial.name}
+                          className="w-16 h-16 rounded-full object-cover border-2 border-brand-red/20"
+                        />
+                        <div className="absolute -top-1 -right-1 w-6 h-6 bg-brand-red rounded-full flex items-center justify-center">
+                          <Quote className="w-3 h-3 text-white" />
+                        </div>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center space-x-1 mb-3">
+                          {[...Array(testimonial.rating)].map((_, i) => (
+                            <Star key={i} className="w-4 h-4 text-brand-red fill-current" />
+                          ))}
+                        </div>
+                        <h3 className="font-bold text-brand-black text-lg mb-1">
+                          {testimonial.name}
+                        </h3>
+                        <p className="text-brand-red font-semibold mb-1">
+                          {testimonial.role}
+                        </p>
+                        <p className="text-brand-grayM text-sm mb-3">
+                          {testimonial.company}
+                        </p>
+                        <blockquote className="text-brand-black text-sm leading-relaxed italic">
+                          &ldquo;{testimonial.quote}&rdquo;
+                        </blockquote>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* CTA Section */}
       <section className="py-24 bg-brand-black">
