@@ -1,0 +1,12 @@
+# NextGen Product Labs robots.txt
+User-agent: *
+Allow: /
+
+# Update with your production sitemap after deployment
+# Sitemap: https://yourdomain.com/sitemap.xml
+
+
+
+
+
+

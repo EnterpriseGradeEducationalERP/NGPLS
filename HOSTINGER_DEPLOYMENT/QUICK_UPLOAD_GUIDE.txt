@@ -1,0 +1,72 @@
+================================================================================
+  QUICK UPLOAD GUIDE - Hostinger hPanel
+================================================================================
+
+STEP 1: EXTRACT THE ZIP FILE
+-----------------------------
+1. Extract HOSTINGER_DEPLOYMENT.zip to a folder on your computer
+2. You'll see a folder called "out" - this contains all your website files
+
+STEP 2: LOGIN TO HOSTINGER hPANEL
+----------------------------------
+1. Go to: https://hpanel.hostinger.com
+2. Login with your Hostinger credentials
+
+STEP 3: ACCESS FILE MANAGER
+----------------------------
+1. In hPanel, click on "Files" → "File Manager"
+2. Navigate to: public_html (or www) folder
+   This is your website's root directory
+
+STEP 4: CLEAR OLD FILES (if any)
+---------------------------------
+1. Select all existing files in public_html
+2. Click "Delete" (keep backup if needed)
+3. Empty the trash
+
+STEP 5: UPLOAD NEW FILES
+------------------------
+1. Click "Upload" button in File Manager
+2. Select ALL files and folders from the "out" folder
+3. Upload them to public_html
+4. Wait for upload to complete
+
+IMPORTANT: Upload the CONTENTS of "out" folder, not the folder itself!
+
+STEP 6: VERIFY .htaccess FILE
+------------------------------
+1. Make sure .htaccess file is in public_html root
+2. If missing, upload it manually from the "out" folder
+
+STEP 7: TEST YOUR WEBSITE
+--------------------------
+1. Visit: https://yourdomain.com
+2. Check if homepage loads
+3. Test navigation links
+4. Verify all pages work
+
+================================================================================
+  TROUBLESHOOTING
+================================================================================
+
+Problem: 404 Errors
+Solution: Check .htaccess file is uploaded correctly
+
+Problem: Styles not loading
+Solution: Clear browser cache, check CSS files uploaded
+
+Problem: Images not showing
+Solution: Verify image files are in correct folders
+
+Problem: Forms not working
+Solution: Check Formspree form IDs in code
+
+================================================================================
+  NEED HELP?
+================================================================================
+
+See DEPLOYMENT_INSTRUCTIONS.md for detailed instructions
+Check browser console (F12) for errors
+Review Hostinger error logs in hPanel
+
+================================================================================

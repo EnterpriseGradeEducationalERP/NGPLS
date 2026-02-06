@@ -3,11 +3,13 @@ import { Inter } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ClientLayout from '@/components/ClientLayout'
+import WhatsAppButton from '@/components/WhatsAppButton'
+import BackToTop from '@/components/BackToTop'
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'NexxtGenProduct Labs - Next Generation Professional Learning Solutions',
+  title: 'NextGenProduct Labs - Next Generation Professional Learning Solutions',
   description: 'Innovate. Educate. Elevate. Professional learning solutions for career advancement',
   manifest: '/manifest.json',
   icons: {
@@ -46,6 +48,8 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <WhatsAppButton />
+          <BackToTop />
         </ClientLayout>
       </body>
     </html>

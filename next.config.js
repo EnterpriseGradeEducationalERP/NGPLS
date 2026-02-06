@@ -11,6 +11,14 @@ const nextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
+  eslint: {
+    // Don't run ESLint during build to save memory
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    // Don't fail on TypeScript errors during build
+    ignoreBuildErrors: false,
+  },
 }
 
 module.exports = nextConfig

@@ -10,8 +10,22 @@
 }
 
 html, body {
-  height: 100%;
   overflow-x: hidden;
+  padding-right: 0;
+  margin-right: 0;
+}
+
+  /* Ensure body doesn't have extra padding that causes scrollbar issues */
+body {
+  padding-right: 0 !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Ensure main content containers account for scrollbar */
+main {
+  padding-right: 0;
+  margin-right: 0;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;800&family=Open+Sans:wght@400;500;600&display=swap');
@@ -20,16 +34,13 @@ html, body {
   html {
     scroll-behavior: auto;
     overflow-x: hidden;
-    height: 100%;
   }
   
   body {
     font-family: 'Open Sans', system-ui, sans-serif;
     overflow-x: hidden;
-    overflow-y: auto;
     position: relative;
     min-height: 100vh;
-    height: 100%;
     margin: 0;
     padding: 0;
   }
@@ -48,7 +59,6 @@ html, body {
     padding-top: 0;
     min-height: 100vh;
     overflow-x: hidden;
-    overflow-y: auto;
     position: relative;
   }
   
@@ -71,9 +81,19 @@ html, body {
   
   /* Ensure proper scrolling behavior */
   #__next {
-    height: 100%;
     overflow-x: hidden;
-    overflow-y: auto;
+  }
+  
+  /* Smooth scroll with offset for fixed header */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+  
+  /* Section scroll margin for anchor links */
+  section[id],
+  div[id] {
+    scroll-margin-top: 100px;
   }
   
   /* Fix for any potential sticky positioning issues */
@@ -155,6 +175,31 @@ html, body {
   @keyframes scroll-left {
     0% { transform: translateX(0); }
     100% { transform: translateX(2000px); }
+  }
+  
+  /* Custom scrollbar styling to prevent content obscuration */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Firefox scrollbar styling */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
   }
   
   /* Hide scrollbars for clean auto-scroll experience */

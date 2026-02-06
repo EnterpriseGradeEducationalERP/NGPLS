@@ -180,7 +180,7 @@ const TextType = ({
     Component,
     {
       ref: containerRef,
-      className: `inline-block whitespace-pre-wrap tracking-tight ${className}`,
+      className: `inline-block tracking-tight ${className.includes('whitespace-nowrap') ? 'whitespace-nowrap' : 'whitespace-pre-wrap'} ${className}`,
       ...props,
     },
     <span className="inline" style={{ color: getCurrentTextColor() }}>

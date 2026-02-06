@@ -3,6 +3,89 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react'
+import { useState, FormEvent } from 'react'
+
+const NewsletterForm = () => {
+  const [status, setStatus] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setIsSubmitting(true)
+    setStatus('')
+
+    const form = event.currentTarget
+    const data = new FormData(form)
+
+    try {
+      const response = await fetch('https://formspree.io/f/myzoyley', {
+        method: form.method,
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+
+      if (response.ok) {
+        setStatus('Thanks for your submission!')
+        form.reset()
+      } else {
+        const responseData = await response.json()
+        if (responseData.errors) {
+          setStatus(responseData.errors.map((error: { message: string }) => error.message).join(', '))
+        } else {
+          setStatus('Oops! There was a problem submitting your form')
+        }
+      }
+    } catch (error) {
+      setStatus('Oops! There was a problem submitting your form')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <motion.div
+      className="bg-gray-50 backdrop-blur-xl rounded-2xl p-8 mb-12 border border-gray-200"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
+      <div className="text-center max-w-4xl mx-auto">
+        <h3 className="text-2xl font-bold mb-4 text-gray-800">
+          Stay Updated with Industry Insights
+        </h3>
+        <p className="text-gray-600 mb-6">
+          Get the latest product management trends, UX design tips, and career advice delivered to your inbox.
+        </p>
+        
+        <form id="newsletter-form" onSubmit={handleSubmit} action="https://formspree.io/f/myzoyley" method="POST" className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+            className="flex-1 px-4 py-3 rounded-lg bg-white border border-gray-300 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent"
+          />
+          <button 
+            type="submit"
+            id="newsletter-form-button"
+            disabled={isSubmitting}
+            className="bg-brand-red text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isSubmitting ? 'Submitting...' : 'Subscribe'}
+          </button>
+        </form>
+        {status && (
+          <p id="newsletter-form-status" className={`mt-4 text-sm ${status.includes('Thanks') ? 'text-green-600' : 'text-red-600'}`}>
+            {status}
+          </p>
+        )}
+      </div>
+    </motion.div>
+  )
+}
 
 const Footer = () => {
   const footerLinks = {
@@ -37,7 +120,7 @@ const Footer = () => {
             <div className="flex items-center space-x-3 mb-6">
               <img 
                 src="/logo.png" 
-                alt="NexxtGenProduct Labs Logo" 
+                alt="NextGenProduct Labs Logo" 
                 className="h-14 w-auto"
               />
             </div>
@@ -51,11 +134,11 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-gray-600">
                 <Mail className="w-4 h-4" />
-                <span>hello@nexxtgenproductlabs.com</span>
+                <a href="mailto:info@ngpls.com" className="hover:text-brand-red transition-colors">info@ngpls.com</a>
               </div>
               <div className="flex items-center space-x-3 text-gray-600">
                 <Phone className="w-4 h-4" />
-                <span>+1 (555) 123-4567</span>
+                <a href="tel:+919063032939" className="hover:text-brand-red transition-colors">+91 90630 32939</a>
               </div>
               <div className="flex items-center space-x-3 text-gray-600">
                 <MapPin className="w-4 h-4" />
@@ -100,39 +183,13 @@ const Footer = () => {
         </div>
 
         {/* Newsletter Signup */}
-        <motion.div
-          className="bg-gray-50 backdrop-blur-xl rounded-2xl p-8 mb-12 border border-gray-200"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <div className="text-center max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold mb-4 text-gray-800">
-              Stay Updated with Industry Insights
-            </h3>
-            <p className="text-gray-600 mb-6">
-              Get the latest product management trends, UX design tips, and career advice delivered to your inbox.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-3 rounded-lg bg-white border border-gray-300 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent"
-              />
-              <button className="bg-brand-red text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-600 transition-colors">
-                Subscribe
-              </button>
-            </div>
-          </div>
-        </motion.div>
+        <NewsletterForm />
 
         {/* Bottom Footer */}
         <div className="border-t border-gray-200 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-gray-500 text-sm">
-              © 2025 NexxtGenProduct Labs. All rights reserved.
+              © 2025 NextGenProduct Labs. All rights reserved.
             </div>
             
             <div className="flex items-center space-x-6">

@@ -8,7 +8,7 @@ const Hero = () => {
   const ref = useRef(null)
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-brand-black via-gray-900 to-brand-black py-20">
+    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-black via-gray-900 to-brand-black py-20">
       {/* Background Elements */}
       <div className="absolute inset-0">
         {/* Animated background grid */}
@@ -49,7 +49,7 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="relative z-10 text-center w-full max-w-7xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8 py-16">
         {/* Trust Badges */}
         <motion.div
           className="flex flex-wrap items-center justify-center gap-6 mb-16"
@@ -73,26 +73,28 @@ const Hero = () => {
 
         {/* Main Headline */}
         <motion.h1
-          className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-white mb-12 leading-tight"
+          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-white mb-12 leading-tight w-full"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 1 }}
         >
-          <TextType 
-            text={[
-              "Empower Your Tech Career Today!",
-              "Transform Your Future with NextGen",
-              "Master Product Management Skills",
-              "Build Your Dream Tech Career"
-            ]}
-            typingSpeed={75}
-            pauseDuration={1500}
-            showCursor={true}
-            cursorCharacter="|"
-            className="bg-gradient-to-r from-brand-red via-red-500 to-red-400 bg-clip-text text-transparent"
-            variableSpeed={undefined}
-            onSentenceComplete={undefined}
-          />
+          <div className="flex items-center justify-center w-full">
+            <TextType 
+              text={[
+                "Empower Your Tech Career Today!",
+                "Transform Your Future with NextGen",
+                "Master Product Management Skills",
+                "Build Your Dream Tech Career"
+              ]}
+              typingSpeed={75}
+              pauseDuration={1500}
+              showCursor={true}
+              cursorCharacter="|"
+              className="bg-gradient-to-r from-brand-red via-red-500 to-red-400 bg-clip-text text-transparent whitespace-nowrap inline-block"
+              variableSpeed={undefined}
+              onSentenceComplete={undefined}
+            />
+          </div>
         </motion.h1>
 
         {/* Subheadline */}
